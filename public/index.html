@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Review Intelligence Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo"><span class="highlight">Amazon</span> NLP Engine</div>
+            <nav>
+                <button class="nav-btn active" onclick="switchTab('single')">✨ Real-time Sandbox</button>
+                <button class="nav-btn" onclick="switchTab('analytics')">📊 Pipeline Analytics</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Continuous Market Intelligence</h1>
+                <p>Decoupled NLP Stream Processing Engine featuring Real-time Online Retraining</p>
+            </header>
+
+            <section id="single-tab" class="tab-content active">
+                <div class="card">
+                    <h3>Inference Engine Sandbox</h3>
+                    <p class="description">Run validation metrics or override predictions to test continuous backpropagation updates.</p>
+                    <textarea id="review-input" placeholder="Enter product review here..."></textarea>
+                    <button class="btn-primary" onclick="analyzeSingleText()">Execute Inference</button>
+                    
+                    <div id="result-container" class="result-box hidden">
+                        <h4>Inference Pipeline Classification:</h4>
+                        <div id="sentiment-badge" class="badge">UNKNOWN</div>
+                        
+                        <div class="feedback-loop">
+                            <p>Is this analysis incorrect? Train the pipeline instantly:</p>
+                            <button class="btn-feed pos" onclick="submitFeedback('positive')">Correct to Positive</button>
+                            <button class="btn-feed neu" onclick="submitFeedback('neutral')">Correct to Neutral</button>
+                            <button class="btn-feed neg" onclick="submitFeedback('negative')">Correct to Negative</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analytics-tab" class="tab-content">
+                <div class="analytics-grid">
+                    <div class="card chart-card">
+                        <h3>Distribution Analysis</h3>
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                    <div class="card counters-card">
+                        <h3>Session Metadata</h3>
+                        <div class="metric"><span>Inference Calls:</span><span id="total-count" class="metric-val">0</span></div>
+                        <div class="metric"><span>Positive:</span><span id="pos-count" class="metric-val text-positive">0</span></div>
+                        <div class="metric"><span>Neutral:</span><span id="neu-count" class="metric-val text-neutral">0</span></div>
+                        <div class="metric"><span>Negative:</span><span id="neg-count" class="metric-val text-negative">0</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
